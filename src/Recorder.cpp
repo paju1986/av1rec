@@ -8,6 +8,7 @@
 #include <sys/stat.h>
 #include <csignal>
 #include <QCoreApplication>
+#include <QProcessEnvironment>
 #include <QVideoFrame>
 #include <QVideoSink>
 
@@ -124,19 +125,35 @@ void Recorder::launchFfmpeg(int width, int height)
         // "@DEFAULT_SINK@" proves unreliable on this stack, so resolve the
         // default sink name at runtime and use its .monitor directly.
         QString audioDevice = QStringLiteral("@DEFAULT_SINK@");
+        QString sinkName;
+        // Locale-independent first choice: bare sink name, no labels to parse.
         QProcess pactl;
-        pactl.start(QStringLiteral("pactl"), { QStringLiteral("info") });
+        pactl.start(QStringLiteral("pactl"), { QStringLiteral("get-default-sink") });
         if (pactl.waitForFinished(3000)) {
-            const QByteArray out = pactl.readAllStandardOutput();
-            for (const QByteArray &line : out.split('\n')) {
-                if (line.startsWith("Default Sink:")) {
-                    QString sink = QString::fromUtf8(line.mid(13)).trimmed();
-                    if (!sink.isEmpty())
-                        audioDevice = sink + QStringLiteral(".monitor");
-                    break;
+            sinkName = QString::fromUtf8(pactl.readAllStandardOutput()).trimmed();
+            if (sinkName.contains('\n') || sinkName.contains(' '))
+                sinkName.clear();
+        }
+        if (sinkName.isEmpty()) {
+            // Fallback: parse `pactl info` with the C locale so the labels
+            // stay English even inside a translated sandbox.
+            QProcess pactlInfo;
+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+            env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
+            pactlInfo.setProcessEnvironment(env);
+            pactlInfo.start(QStringLiteral("pactl"), { QStringLiteral("info") });
+            if (pactlInfo.waitForFinished(3000)) {
+                const QByteArray out = pactlInfo.readAllStandardOutput();
+                for (const QByteArray &line : out.split('\n')) {
+                    if (line.startsWith("Default Sink:")) {
+                        sinkName = QString::fromUtf8(line.mid(13)).trimmed();
+                        break;
+                    }
                 }
             }
         }
+        if (!sinkName.isEmpty())
+            audioDevice = sinkName + QStringLiteral(".monitor");
         args << QStringLiteral("-f") << QStringLiteral("pulse")
              << QStringLiteral("-i") << audioDevice;
     }
