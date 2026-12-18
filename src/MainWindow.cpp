@@ -136,18 +136,26 @@ MainWindow::MainWindow(QWidget *parent)
 
 void MainWindow::chooseRegion()
 {
-    auto *overlay = new RegionOverlay(this);
+    // Parentless so hiding the main window does not hide the overlay with it.
+    auto *overlay = new RegionOverlay(nullptr);
     connect(overlay, &RegionOverlay::regionChosen, this, &MainWindow::onRegionChosen);
     connect(overlay, &RegionOverlay::cancelled, this, &MainWindow::onOverlayCancelled);
     // Clean up whichever way the overlay ends.
     connect(overlay, &RegionOverlay::regionChosen, overlay, &QObject::deleteLater);
     connect(overlay, &RegionOverlay::cancelled, overlay, &QObject::deleteLater);
+    // Get the main window out of the way while the region is being picked.
+    hide();
     overlay->show();
+    overlay->raise();
+    overlay->activateWindow();
     m_statusLabel->setText(tr("Drag on the screen to select the region to record…"));
 }
 
 void MainWindow::onRegionChosen(QScreen *screen, QRect globalRect)
 {
+    show();
+    raise();
+    activateWindow();
     m_selectedScreen = screen;
     m_selectedRegion = globalRect;
     m_statusLabel->setText(tr("Region: %1 × %2 on %3").arg(globalRect.width()).arg(globalRect.height()).arg(screen->name()));
@@ -156,6 +164,9 @@ void MainWindow::onRegionChosen(QScreen *screen, QRect globalRect)
 
 void MainWindow::onOverlayCancelled()
 {
+    show();
+    raise();
+    activateWindow();
     m_statusLabel->setText(tr("Region selection cancelled"));
 }
 
