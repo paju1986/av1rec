@@ -32,5 +32,14 @@ add_executable(capturetest test/capturetest.cpp)
 target_link_libraries(capturetest PRIVATE Qt6::Gui Qt6::Multimedia)
 
 install(TARGETS av1rec RUNTIME DESTINATION bin)
+install(FILES io.github.paju1986.av1rec.desktop
+        DESTINATION share/applications)
+install(FILES io.github.paju1986.av1rec.metainfo.xml
+        DESTINATION share/metainfo)
+foreach(sz 64 128 256 512)
+    install(FILES icons/icon-${sz}.png
+            DESTINATION share/icons/hicolor/${sz}x${sz}/apps
+            RENAME io.github.paju1986.av1rec.png)
+endforeach()
 add_executable(stopstest test/stopstest.cpp)
 target_link_libraries(stopstest PRIVATE Qt6::Core Qt6::Gui)

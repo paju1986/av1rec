@@ -57,7 +57,9 @@ void Recorder::start(QScreen *screen, QRect regionGlobal, const Config &cfg)
                      qRound(region.width() * dpr), qRound(region.height() * dpr));
 
     m_capture.setScreen(screen);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
     m_capture.setMaximumFrameRate(m_cfg.fps);
+#endif
     m_capture.start();
 }
 

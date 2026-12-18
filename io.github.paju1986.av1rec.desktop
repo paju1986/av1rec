@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AV1 Screen Recorder
+GenericName=Screen Recorder
+Comment=Record the screen in AV1 with desktop audio
+Exec=av1rec
+Icon=io.github.paju1986.av1rec
+Categories=AudioVideo;Video;Qt;KDE;
+Terminal=false
+Keywords=screencast;record;av1;wayland;

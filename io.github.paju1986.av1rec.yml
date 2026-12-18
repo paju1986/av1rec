@@ -1,0 +1,59 @@
+app-id: io.github.paju1986.av1rec
+runtime: org.kde.Platform
+runtime-version: "6.11"
+sdk: org.kde.Sdk
+command: av1rec
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.portal.Desktop
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/man
+  - /share/doc
+
+modules:
+  - name: svt-av1
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DENABLE_TESTS=OFF
+    sources:
+      - type: archive
+        url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.gz
+
+  - name: ffmpeg
+    buildsystem: autotools
+    config-opts:
+      - --prefix=/app
+      - --enable-gpl
+      - --enable-version3
+      - --enable-libsvtav1
+      - --enable-libopus
+      - --enable-libpulse
+      - --enable-shared
+      - --disable-static
+      - --disable-doc
+      - --enable-pic
+      - --enable-avcodec
+      - --enable-avformat
+      - --enable-avutil
+      - --enable-swresample
+      - --enable-swscale
+      - --enable-postproc
+    sources:
+      - type: archive
+        url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+
+  - name: av1rec
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+    sources:
+      - type: git
+        url: .

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.paju1986.av1rec</id>
+  <name>AV1 Screen Recorder</name>
+  <summary>Record the screen in AV1 with desktop audio</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      A small Qt6 screen recorder for Wayland (KDE Plasma) that encodes to
+      AV1 (SVT-AV1) with Opus desktop audio, using ffmpeg as backend.
+      Select a screen region with a drag overlay or record the whole
+      desktop, watch a live preview of what is being recorded, and pick
+      frame rate, quality and audio on the fly. The interface follows the
+      system language (English fallback).
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.paju1986.av1rec.desktop</launchable>
+  <url type="homepage">https://github.com/paju1986/av1rec</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+</component>
