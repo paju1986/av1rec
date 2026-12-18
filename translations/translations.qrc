@@ -1,0 +1,14 @@
+<RCC>
+  <qresource prefix="/">
+    <file>av1rec_es.qm</file>
+    <file>av1rec_zh.qm</file>
+    <file>av1rec_ru.qm</file>
+    <file>av1rec_de.qm</file>
+    <file>av1rec_ja.qm</file>
+    <file>av1rec_pt.qm</file>
+    <file>av1rec_fr.qm</file>
+    <file>av1rec_pl.qm</file>
+    <file>av1rec_it.qm</file>
+    <file>av1rec_ro.qm</file>
+  </qresource>
+</RCC>
