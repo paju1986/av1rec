@@ -26,6 +26,7 @@ modules:
     sources:
       - type: archive
         url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.gz
+        sha256: 95ce8fc2381ba707e65ac8b9b2e165915bfbe9cd4d2f7b0f58d64ce31bd98f6d
 
   - name: ffmpeg
     buildsystem: autotools
@@ -45,10 +46,10 @@ modules:
       - --enable-avutil
       - --enable-swresample
       - --enable-swscale
-      - --enable-postproc
     sources:
       - type: archive
         url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+        sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 
   - name: av1rec
     buildsystem: cmake-ninja
@@ -56,4 +57,5 @@ modules:
       - -DCMAKE_BUILD_TYPE=Release
     sources:
       - type: git
-        url: .
+        url: https://github.com/paju1986/av1rec
+        branch: main

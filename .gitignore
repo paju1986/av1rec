@@ -1,3 +1,6 @@
 build/
+build-fp/
+.flatpak-builder/
+flatpak-repo/
 *.o
 *.user

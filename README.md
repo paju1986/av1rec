@@ -56,6 +56,19 @@ QT_QPA_PLATFORM=offscreen ./build/overlaytest   # region-selection logic
    and accept. The choice is remembered afterwards.
 6. Press **Stop** to finish; the file is finalized correctly.
 
+## Flatpak
+
+Packaged with `io.github.paju1986.av1rec.yml` (KDE runtime 6.11; the bundle
+compiles SVT-AV1 and ffmpeg inside the sandbox, so the app carries its own
+encoder). Build and install:
+
+```sh
+flatpak-builder --user --force-clean --repo=flatpak-repo build-fp io.github.paju1986.av1rec.yml
+flatpak remote-add --user --no-gpg-verify av1rec-local "$PWD/flatpak-repo"
+flatpak install -y --user av1rec-local io.github.paju1986.av1rec
+flatpak run io.github.paju1986.av1rec
+```
+
 ## Translations
 
 Source strings live in `translations/*.ts`. After changing UI text:
